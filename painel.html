@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do Garimpo · montar publicação</title>
+<meta name="claude:search" content="Painel de trabalho para montar a publicação de um achadinho: formulário com loja, título, preço e link de afiliado, prévia do card, legenda pronta para Instagram, Facebook e WhatsApp, trecho JSON do produto e lista do dia para copiar o produtos.json completo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f5ee; --ink:#0f2a22; --muted:#52655c; --line:#d6dccf; --card:#fff;
+  --deep:#0f2a22; --deep-ink:#f4f5ee; --gold:#f5b700; --gold-ink:#2f2200; --tag:#e5322d; --ok:#14804a;
+  --display:"Anton","Impact",sans-serif; --text:"Figtree",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--paper:#0b1612;--ink:#eef1e8;--muted:#9bb0a5;--line:#21382f;--card:#122520;--deep:#071210;--ok:#46d28a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--text)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--deep);color:var(--deep-ink);border-bottom:6px solid var(--gold);padding:18px 0}
+header h1{font:400 2.2rem/1 var(--display);text-transform:uppercase;margin:0}
+header p{margin:6px 0 0;opacity:.8;font-size:.95rem}
+.cols{display:grid;gap:20px;padding:20px 0 40px}
+@media(min-width:900px){.cols{grid-template-columns:420px 1fr;align-items:start}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{font:700 1.05rem var(--text);margin:0 0 12px}
+label{display:block;font:600 .85rem var(--text);margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin:10px 0 0}
+.chk input{width:auto}
+.avisos{margin:12px 0 0;padding:0;list-style:none;font-size:.88rem}
+.avisos li{color:var(--tag);margin:2px 0}
+.avisos li.ok{color:var(--ok)}
+.btn{border:0;cursor:pointer;background:var(--gold);color:var(--gold-ink);font:700 .92rem var(--text);padding:10px 16px;border-radius:12px}
+.btn.escuro{background:var(--deep);color:var(--deep-ink)}
+.btn.leve{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .85rem var(--text);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+textarea.saida{min-height:260px;font:400 .92rem/1.5 var(--text);resize:vertical}
+textarea.json{font:400 .82rem/1.45 ui-monospace,Menlo,monospace;min-height:220px}
+.prev{max-width:230px}
+.prev .foto{aspect-ratio:1/1;border-radius:12px;background:repeating-linear-gradient(135deg,#f5b70038 0 14px,#f5b70020 14px 28px);position:relative;overflow:hidden}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prev .selo{position:absolute;right:8px;top:8px;background:var(--tag);color:#fff;font:400 1.1rem/1 var(--display);padding:6px 8px 5px;border-radius:8px;transform:rotate(5deg)}
+.prev .nome{font-weight:600;margin:8px 0 2px;line-height:1.25}
+.prev .p{font:400 2.2rem/1 var(--display)}
+.prev s{color:var(--muted);font-size:.8rem;margin-left:6px}
+.dois{display:grid;gap:16px}
+@media(min-width:620px){.dois{grid-template-columns:auto 1fr;align-items:start}}
+.checklist{margin:0;padding:0;list-style:none}
+.checklist li{margin:6px 0}
+.fila{margin:8px 0 0;padding:0;list-style:none;font-size:.9rem}
+.fila li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.fila button{border:0;background:none;color:var(--tag);cursor:pointer;font:600 .85rem var(--text)}
+.msg{font-size:.88rem;color:var(--ok);min-height:1.3em;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Painel do garimpo</h1>
+    <p>Preencha o produto, confira, copie a legenda e o JSON. Nada daqui é enviado para lugar nenhum.</p>
+  </div>
+</header>
+
+<div class="wrap cols">
+  <section class="box" aria-label="Dados do produto">
+    <h2>Produto</h2>
+    <label for="loja">Loja</label>
+    <select id="loja"><option value="mercadolivre">Mercado Livre</option><option value="shopee">Shopee</option></select>
+
+    <label for="titulo">Título (como no anúncio)</label>
+    <input id="titulo" autocomplete="off">
+
+    <div class="row">
+      <div><label for="preco">Preço atual (R$)</label><input id="preco" inputmode="decimal" placeholder="49,90"></div>
+      <div><label for="antes">Preço anterior (se aparecer riscado)</label><input id="antes" inputmode="decimal" placeholder="79,90"></div>
+    </div>
+
+    <label for="categoria">Categoria</label>
+    <input id="categoria" list="cats" autocomplete="off">
+    <datalist id="cats"><option>Casa</option><option>Cozinha</option><option>Tecnologia</option><option>Beleza</option><option>Moda</option><option>Ferramentas</option><option>Pet</option><option>Infantil</option><option>Esporte</option><option>Automotivo</option><option>Papelaria</option></datalist>
+
+    <label for="link">Link de afiliado (gerado no painel oficial da loja)</label>
+    <input id="link" autocomplete="off" placeholder="https://...">
+
+    <label for="imagem">Foto (caminho, ex.: img/ml-20261211-01.jpg)</label>
+    <input id="imagem" autocomplete="off">
+
+    <label for="nota">Observação de uma frase (opcional)</label>
+    <input id="nota" autocomplete="off">
+
+    <label for="gancho">Abertura da legenda</label>
+    <select id="gancho">
+      <option>Achei isso e já quero um 👀</option>
+      <option>Olha o que eu garimpei hoje:</option>
+      <option>Isso aqui resolve, e o preço tá bom:</option>
+      <option>Separei esse pra você:</option>
+    </select>
+
+    <label class="chk"><input type="checkbox" id="destaque"> Marcar como Achado do dia</label>
+    <ul class="avisos" id="avisos"></ul>
+  </section>
+
+  <div class="dois" style="grid-template-columns:1fr">
+    <section class="box" aria-label="Prévia">
+      <h2>Prévia do card</h2>
+      <div class="prev" id="prev"></div>
+    </section>
+
+    <section class="box" aria-label="Textos prontos">
+      <h2>Textos prontos</h2>
+      <div class="tabs" id="abas">
+        <button data-t="ig" aria-pressed="true">Instagram</button>
+        <button data-t="fb" aria-pressed="false">Facebook</button>
+        <button data-t="wa" aria-pressed="false">WhatsApp</button>
+        <button data-t="json" aria-pressed="false">JSON do produto</button>
+      </div>
+      <textarea class="saida" id="saida" readonly></textarea>
+      <div class="acoes">
+        <button class="btn" id="copiar">Copiar texto</button>
+        <button class="btn escuro" id="addFila">Adicionar à lista do dia</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+
+    <section class="box" aria-label="Conferência">
+      <h2>Conferência antes de pedir aprovação</h2>
+      <ul class="checklist" id="check"></ul>
+    </section>
+
+    <section class="box" aria-label="Lista do dia">
+      <h2>Lista do dia</h2>
+      <ul class="fila" id="fila"></ul>
+      <div class="acoes">
+        <button class="btn" id="copiarTudo">Copiar produtos.json completo</button>
+        <button class="btn leve" id="limpar">Limpar lista</button>
+      </div>
+      <p class="msg" id="msg2" role="status"></p>
+      <p style="font-size:.85rem;color:var(--muted);margin:6px 0 0">O arquivo completo junta o que já está no ar com a lista do dia. Cole no lugar do conteúdo de produtos.json e rode validar.py.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var NOMES = {mercadolivre:'Mercado Livre', shopee:'Shopee'};
+  var EM = {mercadolivre:'no Mercado Livre', shopee:'na Shopee'};
+  var aba = 'ig', existentes = [], fila = [];
+  try{ fila = JSON.parse(localStorage.getItem('garimpo_fila')||'[]'); }catch(e){ fila=[]; }
+
+  function num(s){ s=String(s||'').trim().replace(/\./g,'').replace(',','.'); var n=parseFloat(s); return isFinite(n)?n:null; }
+  function brl(n){ return n==null?'':Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function slug(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,''); }
+  function hoje(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function agora(){ var d=new Date(); return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+
+  function novoId(loja){
+    var pref = (loja==='shopee'?'sp':'ml')+'-'+hoje().replace(/-/g,'')+'-';
+    var usados = existentes.concat(fila).map(function(p){return p.id;});
+    var n=1, id; do{ id = pref+String(n).padStart(2,'0'); n++; }while(usados.indexOf(id)>=0);
+    return id;
+  }
+
+  function lerForm(){
+    return {
+      loja:$('loja').value, titulo:$('titulo').value.trim(), preco:num($('preco').value), antes:num($('antes').value),
+      categoria:$('categoria').value.trim(), link:$('link').value.trim(), imagem:$('imagem').value.trim(),
+      nota:$('nota').value.trim(), destaque:$('destaque').checked, gancho:$('gancho').value
+    };
+  }
+
+  function problemas(f){
+    var e=[];
+    if(!f.titulo) e.push('Falta o título.');
+    if(f.preco==null || f.preco<=0) e.push('Preço atual precisa ser um número maior que zero.');
+    if(f.antes!=null && f.preco!=null && f.antes<=f.preco) e.push('Preço anterior deve ser maior que o atual. Se não aparece riscado, deixe vazio.');
+    if(!f.categoria) e.push('Falta a categoria.');
+    if(!/^https:\/\//.test(f.link)) e.push('O link de afiliado precisa começar com https://');
+    return e;
+  }
+
+  function item(f, id){
+    var o = {id:id, loja:f.loja, categoria:f.categoria, titulo:f.titulo, preco:f.preco};
+    if(f.antes!=null) o.preco_antes=f.antes;
+    if(f.nota) o.nota=f.nota;
+    if(f.imagem) o.imagem=f.imagem;
+    o.link=f.link; o.destaque=f.destaque; o.data=hoje();
+    return o;
+  }
+
+  function hashtags(f){
+    var t=['#achadinhos','#garimpo', f.loja==='shopee'?'#achadinhosdashopee':'#achadinhosmercadolivre','#ofertas'];
+    var c=slug(f.categoria); if(c) t.push('#'+c);
+    return t.join(' ');
+  }
+  var AFILIADO = 'Link de afiliado: posso ganhar comissão sem custo extra pra você.';
+  function texto(f){
+    var preco = brl(f.preco), antes = f.antes!=null ? ' (era '+brl(f.antes)+')' : '';
+    var corpo = f.titulo + (f.nota?'. '+f.nota:'');
+    var conf = 'Preço conferido em '+agora()+'. Pode mudar a qualquer momento.';
+    if(aba==='ig') return f.gancho+'\n\n'+corpo+'\n💰 '+preco+antes+' '+EM[f.loja]+'\n\nLink na bio.\n'+conf+'\n'+AFILIADO+'\n\n'+hashtags(f);
+    if(aba==='fb') return f.gancho+'\n\n'+corpo+'\n💰 '+preco+antes+' '+EM[f.loja]+'\n\nVer oferta: '+(f.link||'[link]')+'\n\n'+conf+'\n'+AFILIADO;
+    if(aba==='wa') return '*'+f.titulo+'*\n'+preco+antes+' '+EM[f.loja]+'\n'+(f.link||'[link]')+'\n\n_'+AFILIADO+'_';
+    return JSON.stringify(item(f, novoId(f.loja)), null, 2);
+  }
+
+  function prev(f){
+    var box=$('prev'); box.textContent='';
+    var foto=document.createElement('div'); foto.className='foto';
+    if(f.imagem){ var im=document.createElement('img'); im.src=f.imagem; im.alt=''; im.onerror=function(){im.remove();}; foto.appendChild(im); }
+    if(f.antes!=null && f.preco!=null && f.antes>f.preco){ var s=document.createElement('span'); s.className='selo'; s.textContent='-'+Math.round((1-f.preco/f.antes)*100)+'%'; foto.appendChild(s); }
+    box.appendChild(foto);
+    var n=document.createElement('div'); n.className='nome'; n.textContent=f.titulo||'Título do produto'; box.appendChild(n);
+    var p=document.createElement('div'); var b=document.createElement('span'); b.className='p'; b.textContent=f.preco!=null?brl(f.preco):'R$ 0,00'; p.appendChild(b);
+    if(f.antes!=null && f.preco!=null && f.antes>f.preco){ var o=document.createElement('s'); o.textContent=brl(f.antes); p.appendChild(o); }
+    box.appendChild(p);
+  }
+
+  function atualizar(){
+    var f=lerForm(), e=problemas(f);
+    prev(f);
+    var ul=$('avisos'); ul.textContent='';
+    var tocou = f.titulo||f.link||f.preco!=null;
+    if(tocou){ e.forEach(function(m){ var li=document.createElement('li'); li.textContent=m; ul.appendChild(li); });
+      if(!e.length){ var ok=document.createElement('li'); ok.className='ok'; ok.textContent='Dados completos.'; ul.appendChild(ok); } }
+    $('saida').value = tocou ? texto(f) : '';
+    $('saida').className = 'saida'+(aba==='json'?' json':'');
+    $('addFila').disabled = e.length>0;
+  }
+
+  function copiar(txt, msgId){
+    function fim(ok){ $(msgId).textContent = ok?'Copiado.':'Não consegui copiar. Selecione o texto e copie à mão.'; setTimeout(function(){ $(msgId).textContent=''; }, 3000); }
+    function plano(){ var t=document.createElement('textarea'); t.value=txt; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} t.remove(); fim(ok); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){fim(true);}, plano); } else plano();
+  }
+
+  function salvarFila(){ try{ localStorage.setItem('garimpo_fila', JSON.stringify(fila)); }catch(e){} desenharFila(); }
+  function desenharFila(){
+    var ul=$('fila'); ul.textContent='';
+    if(!fila.length){ var li=document.createElement('li'); li.textContent='Lista vazia. Monte um produto e toque em Adicionar à lista do dia.'; ul.appendChild(li); }
+    fila.forEach(function(p,i){
+      var li=document.createElement('li'); var s=document.createElement('span'); s.textContent=p.titulo+' ('+brl(p.preco)+')'; li.appendChild(s);
+      var b=document.createElement('button'); b.textContent='Remover'; b.onclick=function(){ fila.splice(i,1); salvarFila(); }; li.appendChild(b);
+      ul.appendChild(li);
+    });
+    $('copiarTudo').disabled = !fila.length;
+  }
+
+  $('abas').addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return; aba=b.dataset.t;
+    [].forEach.call($('abas').children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    atualizar();
+  });
+  ['loja','titulo','preco','antes','categoria','link','imagem','nota','gancho','destaque'].forEach(function(id){ $(id).addEventListener('input', atualizar); $(id).addEventListener('change', atualizar); });
+  $('copiar').onclick=function(){ copiar($('saida').value,'msg'); };
+  $('addFila').onclick=function(){
+    var f=lerForm(); if(problemas(f).length) return;
+    fila.push(item(f, novoId(f.loja))); salvarFila();
+    $('msg').textContent='Adicionado à lista do dia.'; setTimeout(function(){$('msg').textContent='';},3000);
+    ['titulo','preco','antes','link','imagem','nota'].forEach(function(id){ $(id).value=''; }); $('destaque').checked=false; atualizar();
+  };
+  $('limpar').onclick=function(){ fila=[]; salvarFila(); };
+  $('copiarTudo').onclick=function(){
+    var tudo={atualizado:new Date().toLocaleDateString('pt-BR'), produtos:fila.slice().reverse().concat(existentes)};
+    copiar(JSON.stringify(tudo,null,2),'msg2');
+  };
+
+  var checks=['Preço e título conferidos no anúncio hoje.','O link é o de afiliado oficial e abre o produto certo.','A foto é permitida e tem boa resolução.','Nenhuma promessa que o anúncio não faça.','O Pedro aprovou o texto.'];
+  checks.forEach(function(t,i){ var li=document.createElement('li'); var l=document.createElement('label'); l.className='chk'; var c=document.createElement('input'); c.type='checkbox'; c.id='ck'+i; l.appendChild(c); l.appendChild(document.createTextNode(' '+t)); li.appendChild(l); $('check').appendChild(li); });
+
+  fetch('produtos.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){ existentes=(d.produtos||[]); atualizar(); }).catch(function(){});
+  desenharFila(); atualizar();
+})();
+</script>
+</body>
+</html>

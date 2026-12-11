@@ -1,0 +1,8 @@
+{
+  "atualizado": "EXEMPLO (dados falsos, só para testar o layout)",
+  "produtos": [
+    {"id":"ex-1","loja":"mercadolivre","categoria":"Cozinha","titulo":"Produto de exemplo 1 (não é real)","preco":49.9,"preco_antes":79.9,"nota":"Exemplo de observação curta","link":"https://example.com/ml-1","destaque":true,"data":"2026-12-11"},
+    {"id":"ex-2","loja":"shopee","categoria":"Casa","titulo":"Produto de exemplo 2 (não é real)","preco":19.9,"link":"https://example.com/sp-1","data":"2026-12-10"},
+    {"id":"ex-3","loja":"shopee","categoria":"Tecnologia","titulo":"Produto de exemplo 3 com um título bem mais longo para testar a quebra de linha no card","preco":129.0,"preco_antes":199.0,"link":"https://example.com/sp-2","data":"2026-12-09"}
+  ]
+}
