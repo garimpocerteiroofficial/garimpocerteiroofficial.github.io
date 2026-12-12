@@ -38,7 +38,9 @@ comprou é só um complemento (conteúdo de prova), nunca a base.
 
 ## Como escolher um achadinho
 
-- Avaliação 4,5+ com pelo menos 50 avaliações; vendedor bem avaliado (ML: reputação verde / MercadoLíder; Shopee: loja Preferida ou Shopee Mall).
+- **Vendas e tendência mandam.** O Pedro divulga o que o povo está comprando; quem avalia é o comprador.
+  A nota só serve de piso mínimo (4,0+, para não perder comissão com devolução). Não use opinião como critério principal.
+- Vendedor com reputação ok (ML: verde / MercadoLíder; Shopee: Preferida ou Mall). Evite só falsificação e reclamação grave.
 - Preço: sem teto fixo. Itens de R$ 15 a R$ 300 convertem por impulso; acima disso (ex.: fechadura, eletro) só com muitas vendas e nota alta.
 - Tem foto boa e utilidade clara em uma frase.
 - Evite produtos com muita reclamação de qualidade, falsificação ou marca famosa suspeita.
