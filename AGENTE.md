@@ -23,10 +23,23 @@ Você publica achadinhos do **Mercado Livre** e da **Shopee** na página do Gari
 - Produtos que o Pedro comprou de verdade: marque na `nota` como "Comprei e recomendo" **somente se ele
   confirmou a compra e a opinião**. Nunca escreva opinião ou uso que o Pedro não tenha dito.
 
+## Estratégia: o que vende mais, não o que o Pedro comprou
+
+O objetivo é **ganhar comissão**. Divulgue o que **vende mais, está em alta e paga mais comissão**. O que o Pedro
+comprou é só um complemento (conteúdo de prova), nunca a base.
+
+- Onde pesquisar (só páginas públicas e o painel de afiliados, sem raspagem pesada): Mais vendidos e Ofertas do
+  Mercado Livre; Mais vendidos e Flash Sale da Shopee; painel de afiliados de cada loja (mostra a % de comissão).
+- Ordem de prioridade: (1) em alta e com muitas vendas, (2) comissão maior, (3) preço de ticket médio/alto, porque
+  comissão % sobre valor maior rende mais.
+- Para cada candidato registre: título, preço de hoje, % de comissão, nº de vendas, nota. Proponha os 5 melhores ao Pedro.
+- Texto: "Comprei e recomendo" **só** em produto que o Pedro realmente comprou e confirmou. Nos demais use algo
+  neutro e verdadeiro ("mais vendido", "bem avaliado"), sem inventar opinião de uso.
+
 ## Como escolher um achadinho
 
 - Avaliação 4,5+ com pelo menos 50 avaliações; vendedor bem avaliado (ML: reputação verde / MercadoLíder; Shopee: loja Preferida ou Shopee Mall).
-- Preço entre R$ 15 e R$ 300 (impulso e fácil de decidir).
+- Preço: sem teto fixo. Itens de R$ 15 a R$ 300 convertem por impulso; acima disso (ex.: fechadura, eletro) só com muitas vendas e nota alta.
 - Tem foto boa e utilidade clara em uma frase.
 - Evite produtos com muita reclamação de qualidade, falsificação ou marca famosa suspeita.
 - Máximo de **3 a 5 produtos novos por dia**, equilibrando as duas lojas.
